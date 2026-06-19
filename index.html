@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Champions: Unbound Companion App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div class="star-line">
+        <span></span>
+        <strong>✦</strong>
+        <span></span>
+      </div>
+      <h1>Champions: Unbound</h1>
+      <h2>Companion App</h2>
+      <p>Track your stats, roll checks, and stay in the fight.</p>
+    </section>
+
+    <section class="turn-card">
+      <button onclick="newGame()" class="top-btn">⊞ New Game</button>
+      <button onclick="endTurn()" class="top-btn active">✓ End Turn</button>
+      <div class="turn-pill" id="turnText">Current Turn: You</div>
+    </section>
+
+    <section class="tracker-card">
+      <div class="champion-header">
+        <h2>Your Champion</h2>
+        <div class="profile-icon">♙</div>
+      </div>
+
+      <div class="stats-grid">
+        <section class="stat-box health-box">
+          <h3>Health <span>♥</span></h3>
+          <div class="stat-control">
+            <button onclick="changeHealth(-1)">−</button>
+            <strong id="health">20</strong>
+            <button onclick="changeHealth(1)">+</button>
+          </div>
+          <div class="stat-sub">♥ Current Health</div>
+          <div class="quick-controls">
+            <button onclick="changeHealth(-5)">-5</button>
+            <button onclick="changeHealth(-1)">-1</button>
+            <button onclick="changeHealth(1)">+1</button>
+            <button onclick="changeHealth(5)">+5</button>
+          </div>
+        </section>
+
+        <section class="stat-box ap-box">
+          <h3>Action Points (AP) <span>ϟ</span></h3>
+          <div class="stat-control">
+            <button onclick="changeAP(-1)">−</button>
+            <strong id="ap">6</strong>
+            <button onclick="changeAP(1)">+</button>
+          </div>
+          <div class="stat-sub">ϟ Current AP</div>
+          <div class="quick-controls two">
+            <button onclick="changeAP(-1)">-1</button>
+            <button onclick="changeAP(1)">+1</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="roll-card">
+        <h3>D20 Attribute Roll</h3>
+        <div class="roll-result" id="rollResult">Select an attribute to roll.</div>
+        <div class="roll-formula" id="rollFormula">d20 + attribute = total</div>
+      </section>
+
+      <section class="attributes-card">
+        <h3 class="attributes-title">▥ Attributes</h3>
+
+        <div class="attribute-row" onclick="rollAttribute('might')">
+          <div class="attribute-left"><span class="attr-icon might">✊</span><div><strong>Might</strong><p>Physical Power</p></div></div>
+          <b id="might">3</b>
+          <div class="attr-controls" onclick="event.stopPropagation()"><button onclick="changeAttribute('might', -1)">−</button><button onclick="changeAttribute('might', 1)">+</button></div>
+        </div>
+
+        <div class="attribute-row" onclick="rollAttribute('speed')">
+          <div class="attribute-left"><span class="attr-icon speed">➤</span><div><strong>Speed</strong><p>Agility & Reflexes</p></div></div>
+          <b id="speed">4</b>
+          <div class="attr-controls" onclick="event.stopPropagation()"><button onclick="changeAttribute('speed', -1)">−</button><button onclick="changeAttribute('speed', 1)">+</button></div>
+        </div>
+
+        <div class="attribute-row" onclick="rollAttribute('resolve')">
+          <div class="attribute-left"><span class="attr-icon resolve">⬟</span><div><strong>Resolve</strong><p>Durability & Willpower</p></div></div>
+          <b id="resolve">3</b>
+          <div class="attr-controls" onclick="event.stopPropagation()"><button onclick="changeAttribute('resolve', -1)">−</button><button onclick="changeAttribute('resolve', 1)">+</button></div>
+        </div>
+
+        <div class="attribute-row" onclick="rollAttribute('focus')">
+          <div class="attribute-left"><span class="attr-icon focus">◉</span><div><strong>Focus</strong><p>Mental Precision</p></div></div>
+          <b id="focus">4</b>
+          <div class="attr-controls" onclick="event.stopPropagation()"><button onclick="changeAttribute('focus', -1)">−</button><button onclick="changeAttribute('focus', 1)">+</button></div>
+        </div>
+
+        <div class="attribute-row" onclick="rollAttribute('influence')">
+          <div class="attribute-left"><span class="attr-icon influence">♛</span><div><strong>Influence</strong><p>Leadership & Ally Synergy</p></div></div>
+          <b id="influence">2</b>
+          <div class="attr-controls" onclick="event.stopPropagation()"><button onclick="changeAttribute('influence', -1)">−</button><button onclick="changeAttribute('influence', 1)">+</button></div>
+        </div>
+      </section>
+
+      <button class="reset-panel" onclick="resetGame()">
+        <span>⟳ Reset Game</span>
+        <small>Reset all values to starting amounts.</small>
+      </button>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="selected">⌂<span>Tracker</span></button>
+    <button>▯<span>Notes</span></button>
+    <button>⚙<span>Settings</span></button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
